@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YARO Designs | Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary-color: #38bdf8;
+            --accent-color: #fb7185;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-btn {
+            background-color: var(--primary-color);
+            color: #0f172a;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .nav-btn:hover {
+            background-color: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg-color) 70%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+            font-family: 'Poppins', sans-serif;
+            display: block;
+            font-size: 2.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #0f172a;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #7dd3fc;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--text-muted);
+            color: var(--text-main);
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Section Commons */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* About Me */
+        .about-content {
+            background-color: var(--card-bg);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .service-card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .service-card ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .service-card ul li {
+            margin-bottom: 0.7rem;
+            position: relative;
+            padding-right: 1.2rem;
+        }
+
+        .service-card ul li::before {
+            content: '✦';
+            position: absolute;
+            right: 0;
+            color: var(--accent-color);
+        }
+
+        /* Why Choose Me */
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .benefit-item {
+            text-align: center;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .benefit-item h3 {
+            color: var(--text-main);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .benefit-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Table */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .price-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid #334155;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .price-card.featured {
+            border-color: var(--accent-color);
+            transform: scale(1.03);
+        }
+
+        .price-tag {
+            background-color: var(--accent-color);
+            color: white;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-card ul {
+            list-style: none;
+            color: #cbd5e1;
+            text-align: right;
+            margin-bottom: 2rem;
+        }
+
+        .price-card ul li {
+            margin-bottom: 0.8rem;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+
+        .price-card ul li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Contact & Footer */
+        footer {
+            background-color: #020617;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-channels {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .channel-btn {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid #334155;
+            transition: 0.3s;
+        }
+
+        .channel-btn:hover {
+            border-color: var(--primary-color);
+            background-color: #0f172a;
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            padding-top: 2rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul, .nav-btn { display: none; } /* يمكن إضافة قائمة موبايل منسدلة مستقبلاً */
+            .hero h1 { font-size: 2.2rem; }
+            .hero h1 span { font-size: 1.6rem; }
+            .hero-btns { flex-direction: column; gap: 1rem; }
+            .price-card.featured { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">YARO Designs</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">مَن أنا</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#why-me">لماذا أنا؟</a></li>
+                    <li><a href="#pricing">الأسعار</a></li>
+                    <li><a href="#contact">تواصل معي</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="nav-btn">ابدأ مشروعك</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>تحويل الأفكار إلى تحف بصرية ورقمية مبهرة <span>Transforming Ideas Into Visual Masterpieces</span></h1>
+        <p>تصاميم إبداعية وعروض احترافية بأعلى جودة (Premium Quality)، مع خطط أسعار مرنة واقتصادية تناسب جميع الفئات والعملاء؛ من الطلاب الباحثين عن التميز إلى الشركات الناشئة والكبرى.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn-primary">ابدأ مشروعك الآن | Start Your Project</a>
+            <a href="#services" class="btn-secondary">تصفح خدماتي</a>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about">
+        <h2 class="section-title">About Me | مَن أنا؟</h2>
+        <div class="about-content">
+            <p>مرحباً بك في مساحتي الإبداعية الرقمية! أنا مصممة رقمية وصانعة محتوى شغوفة بتحويل النصوص والأفكار الجامدة إلى عروض بصرية وتنسيقات تأسر الأنظار وتترك أثراً حقيقياً في نفس المشاهد.</p>
+            <p>أؤمن بأن التصميم ليس مجرد شكل جميل، بل هو أداة قوية لتوصيل الرسائل وتبسيط المعلومات الأكاديمية والعملية. سواء كنت طالباً يحتاج إلى ملخصات دراسية مميزة، أو رائد أعمال يبحث عن تصاميم إعلانية تعزز مبيعاته، أو شركة تبحث عن تقارير رسمية بتنسيق عالمي؛ أنا هنا لمساعدتك في صياغة هويتك البصرية وتقديمها للعالم بأعلى دقة واحترافية ممكنة وبما يتوافق تماماً مع ميزانيتك.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Core Services | خدماتي الاحترافية</h2>
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <h3>Microsoft PowerPoint</h3>
+                <h4>تصميم البرزنتيشنات والعروض التفاعلية</h4>
+                <ul>
+                    <li>تصميم الـ Pitch Decks الاحترافية لجذب المستثمرين والعملاء.</li>
+                    <li>إعداد عروض تقديمية تعليمية وأكاديمية مبتكرة للمحاضرات الجامعية.</li>
+                    <li>دمج البيانات وتنظيم المخططات البيانية بأسلوب Data Visualization مريح للعين.</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Adobe InDesign</h3>
+                <h4>تنسيق وتصميم الكتب والملخصات</h4>
+                <ul>
+                    <li>موازنة بصرية كاملة وتنسيق دقيق للنصوص والخطوط (Typesetting).</li>
+                    <li>إخراج الكتيبات، التقارير، والملخصات الأكاديمية بنظام شبكي متزن (Grid Systems).</li>
+                    <li>تجهيز الملفات بالكامل للطباعة أو للنشر الإلكتروني التفاعلي (Interactive PDF).</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Canva Mastery</h3>
+                <h4>تصميم الإعلانات وبوسترات السوشيال ميديا</h4>
+                <ul>
+                    <li>ابتكار تصاميم إعلانية وبانرات دعائية لزيادة التفاعل والمبيعات.</li>
+                    <li>تصميم ملخصات ذكية وسريعة وإنشاء هويات بصرية مصغرة بمظهر عصري.</li>
+                    <li>تنفيذ المهام المستعجلة والمشاريع السريعة بكفاءة تامة دون التأثير على الجودة.</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>High-Quality Photo Editing</h3>
+                <h4>معالجة وتعديل الصور بأعلى جودة وعزلها</h4>
+                <ul>
+                    <li>ضبط درجات الألوان والإضاءة وتصحيح عيوب الصور (Color Correction).</li>
+                    <li>عزل وتفريغ الخلفيات بدقة تامة (Background Removal) لصور المنتجات.</li>
+                    <li>دمج الصور ورفع نقائها ووضوحها لتناسب الاستخدامات التجارية والأكاديمية.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Why Choose Me Section -->
+    <section id="why-me">
+        <h2 class="section-title">Why Choose Me | لماذا تتعاون معي؟</h2>
+        <div class="benefits-list">
+            <div class="benefit-item">
+                <h3>🎯 الاهتمام بالتفاصيل</h3>
+                <p>لا أترك شيئاً للصدفة، من اختيار الخطوط وتناسق الألوان إلى المحاذاة الدقيقة لجميع عناصر التصميم.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>⏰ الالتزام الصارم بالمواعيد</h3>
+                <p>وقتك ثمين ومقدس؛ لذا أضمن لك استلام مشروعك بدقة وفي الموعد المتفق عليه تماماً دون تأخير.</p>
+            </div>
+            <div class="benefit-item">
+                <h3>✨ جودة فائقة</h3>
+                <p>أعمل بأحدث البرامج والتقنيات لضمان مخرجات بصرية احترافية تضاهي أعلى المعايير وتنافس بقوة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <h2 class="section-title">Pricing & Packages | خطط أسعار تناسب الجميع</h2>
+        <div class="pricing-grid">
+            
+            <div class="price-card">
+                <h3>🎓 الباقة الأكاديمية (Students)</h3>
+                <ul>
+                    <li>أسعار رمزية وخاصة جداً تناسب ميزانيات الطلاب.</li>
+                    <li>مخصصة للملخصات والبحوث والبرزنتيشنات الجامعية.</li>
+                    <li>سرعة فائقة في التنفيذ لتتماشى مع مواعيد تسليماتك.</li>
+                    <li>تعديلات مرنة للوصول للشكل الأكاديمي المطلوب.</li>
+                </ul>
+                <a href="#contact" class="btn-secondary">اطلب هذه الباقة</a>
+            </div>
+
+            <div class="price-card featured">
+                <div class="price-tag">الأكثر طلباً</div>
+                <h3>🚀 باقة رواد الأعمال (Startups)</h3>
+                <ul>
+                    <li>أسعار اقتصادية ومدروسة لتناسب ميزانيات البدايات والمشاريع الناشئة.</li>
+                    <li>تصميم الإعلانات، الـ Pitch Decks، وبوسترات السوشيال ميديا.</li>
+                    <li>تدعم انطلاقة هويتك التجارية بقوة وبأقل تكلفة ممكنة.</li>
+                    <li>دعم وتعديل لضمان رضاك الكامل عن النتيجة.</li>
+                </ul>
+                <a href="#contact" class="btn-primary">اطلب هذه الباقة</a>
+            </div>
+
+            <div class="price-card">
+                <h3>💼 الباقة الاحترافية (Agencies)</h3>
+                <ul>
+                    <li>باقة متكاملة للمشاريع الضخمة والشركات المستقرة والمؤسسات.</li>
+                    <li>تنسيق كتب كاملة على InDesign وعروض تقديمية مؤسسية مخصصة.</li>
+                    <li>أعلى معايير الدقة والجودة الإخراجية والـ Branding الكامل.</li>
+                    <li>أولوية قصوى في التنفيذ وتعديلات مفتوحة ودعم فني مستمر.</li>
+                </ul>
+                <a href="#contact" class="btn-secondary">اطلب هذه الباقة</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer & Contact Section -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2>Let’s Connect | تواصل معي لتبدأ خطوتك القادمة</h2>
+            <p>لديك فكرة أو مشروع وتريد تحويله إلى واقع بصري مبهر وبسعر مذهل؟ لا تتردد في مراسلتي الآن، ودعنا نناقش تفاصيل مشروعك القادم لنبدأ العمل فوراً!</p>
+            
+            <div class="contact-channels">
+                <a href="mailto:contact@yourdomain.com" class="channel-btn">📩 الإيميل: contact@yourdomain.com</a>
+                <a href="https://wa.me/201xxxxxxxxx" target="_blank" class="channel-btn">📱 واتساب: +20 1xxxxxxxxx</a>
+                <a href="https://behance.net/yourprofile" target="_blank" class="channel-btn">💼 معرض أعمالي على Behance</a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 YARO Designs. All rights reserved. Crafted with passion and high-end precision.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
